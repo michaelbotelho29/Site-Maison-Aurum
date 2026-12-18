@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison Aurum — Salão de beleza e agendamento online</title>
+<meta name="claude:search" content="Site de um salão de cabeleireiro chamado Maison Aurum, com serviços, preços, equipe e agendamento online em quatro passos (serviço, profissional, horário, confirmação). Visual escuro em preto, dourado e azul-marinho, com tipografia serifada elegante. Semelhante a um site de barbearia ou salão premium com booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050506;--navy:#0b1733;--navy2:#13244a;--gold:#c9a24a;--gold2:#e6c978;--white:#fff;--mute:#a9b0c0;--line:rgba(201,162,74,.35);
+--serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--ink)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--ink);color:var(--white);font:400 16px/1.6 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(5,5,6,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:600 26px var(--serif);letter-spacing:.04em;text-decoration:none}
+.logo b{color:var(--gold);font-weight:600}
+nav{display:flex;gap:26px;align-items:center;font-size:14px}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--white)}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:var(--ink);font:700 14px var(--sans);padding:13px 26px;border-radius:2px;cursor:pointer;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--gold2)}.btn.ghost:hover{background:rgba(201,162,74,.12)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.hero{padding:92px 0 80px;background:radial-gradient(900px 480px at 85% 10%,var(--navy2),transparent 70%),var(--ink)}
+.hero h1{font:500 clamp(46px,8.4vw,108px)/.95 var(--serif);margin:0 0 28px;max-width:11ch}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.rule{height:1px;width:0;background:var(--gold);margin:0 0 28px;animation:draw 1.4s .2s ease forwards}
+@keyframes draw{to{width:min(320px,60%)}}
+.hero p{max-width:46ch;color:var(--mute);font-size:18px;margin:0 0 34px}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap}
+h2{font:500 clamp(34px,5vw,54px)/1.05 var(--serif);margin:0 0 12px}
+.sub{color:var(--mute);max-width:52ch;margin:0 0 40px}
+section{padding:84px 0}
+.light{background:var(--white);color:var(--ink)}
+.light .sub{color:#4a5166}
+.svc{list-style:none;margin:0;padding:0;border-top:1px solid #d9dce5}
+.svc li{display:grid;grid-template-columns:1fr auto auto;gap:22px;align-items:center;padding:22px 4px;border-bottom:1px solid #d9dce5}
+.svc strong{font:600 26px var(--serif)}
+.svc small{display:block;color:#5a6178;font-size:14px}
+.svc .pr{font:600 24px var(--serif);color:var(--navy)}
+.svc button{border:1px solid var(--navy);background:transparent;color:var(--navy);font:700 13px var(--sans);padding:10px 18px;border-radius:2px;cursor:pointer}
+.svc button:hover{background:var(--navy);color:var(--white)}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.pro{border:1px solid var(--line);padding:28px;background:linear-gradient(160deg,var(--navy),var(--ink))}
+.mono{width:72px;height:72px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font:600 30px var(--serif);color:var(--gold2);margin-bottom:18px}
+.pro h3{font:600 28px var(--serif);margin:0}.pro p{margin:6px 0 0;color:var(--mute);font-size:15px}
+#agendar{background:var(--navy)}
+.book{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
+.panel{background:var(--ink);border:1px solid var(--line);padding:30px}
+.steps{display:flex;gap:8px;margin-bottom:26px}
+.steps i{flex:1;height:3px;background:#2a3350}.steps i.on{background:var(--gold)}
+.panel h3{font:600 28px var(--serif);margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;gap:14px;align-items:center;text-align:left;width:100%;background:transparent;color:var(--white);border:1px solid #2f3a5e;padding:14px 16px;border-radius:2px;font:500 15px var(--sans);cursor:pointer}
+.opt:hover{border-color:var(--gold)}
+.opt[aria-pressed=true]{border-color:var(--gold);background:rgba(201,162,74,.14)}
+.opt span{color:var(--mute);font-size:14px}
+.days,.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.opt.c{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:12px 6px}
+.opt:disabled{opacity:.28;text-decoration:line-through;cursor:not-allowed}
+.nav{display:flex;justify-content:space-between;margin-top:24px;gap:12px}
+label{display:block;font-size:14px;color:var(--mute);margin:0 0 14px}
+input{display:block;width:100%;margin-top:6px;background:transparent;border:1px solid #2f3a5e;color:var(--white);padding:13px;border-radius:2px;font:16px var(--sans)}
+input:focus{border-color:var(--gold);outline:none}
+.err{color:#ff9d9d;font-size:14px;min-height:20px;margin:0}
+.sum h3{font-size:24px}
+.sum dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:15px}
+.sum dt{color:var(--mute)}.sum dd{margin:0;text-align:right}
+.tot{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;display:flex;justify-content:space-between;font:600 26px var(--serif)}
+.ok{text-align:center;padding:10px 0}.ok .mono{margin:0 auto 18px;width:84px;height:84px}
+.mine{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;font-size:14px}
+.mine div{display:flex;justify-content:space-between;gap:10px;margin-top:10px;color:var(--mute)}
+.mine button{background:none;border:0;color:var(--gold2);cursor:pointer;font:700 13px var(--sans);text-decoration:underline}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px}
+.info h3{font:600 26px var(--serif);color:var(--gold2);margin:0 0 10px}.info p{margin:0;color:var(--mute)}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--mute);font-size:14px;text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px}
+.kpis div{border:1px solid var(--line);padding:18px;color:var(--mute);font-size:14px}.kpis b{display:block;font:600 34px var(--serif);color:var(--gold2)}
+.tw{overflow-x:auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #1d2744;vertical-align:top}th{color:var(--gold2);font-weight:700}
+td small{display:block;color:var(--mute)}td button{background:none;border:1px solid var(--line);color:var(--white);padding:6px 10px;border-radius:2px;cursor:pointer;font:700 12px var(--sans)}
+/* ---- acabamento brilhoso ---- */
+.pg{position:fixed;top:0;left:0;height:2px;width:0;z-index:9;background:linear-gradient(90deg,#8a6a20,#fff1bd,#c9a24a);box-shadow:0 0 12px var(--gold)}
+header{transition:background .3s,box-shadow .3s}header.sc{background:rgba(5,5,6,.96);box-shadow:0 12px 34px rgba(0,0,0,.55)}
+.logo b{background:linear-gradient(100deg,#b8902f,#fff1bd,#c9a24a);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a:not(.btn){position:relative}nav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--gold2);transition:width .3s}nav a:not(.btn):hover::after{width:100%}
+.btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .3s,background .3s}
+.btn:not(.ghost){background:linear-gradient(135deg,#9a7524,#e6c978 40%,#c9a24a 62%,#f6e3a3);background-size:220% 100%;border-color:#e6c978;box-shadow:0 0 0 rgba(201,162,74,0)}
+.btn:not(.ghost):hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 12px 36px rgba(201,162,74,.5)}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover::after{left:130%}
+.btn.ghost:hover{box-shadow:0 0 28px rgba(201,162,74,.3);border-color:var(--gold2)}
+.hero{position:relative;overflow:hidden}.hero>.wrap{position:relative;z-index:1}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),rgba(230,201,120,.14),transparent 65%);pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:fl 14s ease-in-out infinite alternate}
+.o1{width:440px;height:440px;background:#1d3f9a;opacity:.55;right:-90px;top:-70px}.o2{width:320px;height:320px;background:#c9a24a;opacity:.22;left:32%;bottom:-130px;animation-delay:-6s}
+@keyframes fl{to{transform:translate(-40px,50px) scale(1.15)}}
+.hero h1 em{background:linear-gradient(100deg,#b8902f,#fff1bd,#c9a24a,#fff1bd,#b8902f);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.mq{overflow:hidden;background:linear-gradient(90deg,var(--navy),var(--navy2),var(--navy));border-block:1px solid var(--line);padding:16px 0}
+.mq div{display:flex;gap:44px;width:max-content;animation:mq 30s linear infinite;font:italic 500 28px var(--serif);color:var(--gold2);white-space:nowrap}
+.mq:hover div{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
+.light{background:linear-gradient(180deg,#fff,#eaeef8)}
+.svc li{position:relative;transition:background .3s,padding .3s}
+.svc li:hover{background:linear-gradient(90deg,rgba(201,162,74,.2),rgba(11,23,51,.04) 70%,transparent);padding-left:20px}
+.svc li:hover strong{color:var(--navy2)}.svc li::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--gold),transparent);transition:width .5s}.svc li:hover::after{width:100%}
+.svc button{transition:all .25s}.svc button:hover{background:linear-gradient(135deg,#0b1733,#1d3f9a);box-shadow:0 8px 22px rgba(29,63,154,.4);transform:translateY(-2px)}
+.pro{position:relative;border-radius:6px;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(230,201,120,.2),transparent 60%),linear-gradient(160deg,rgba(19,36,74,.9),rgba(5,5,6,.95));transition:transform .15s ease-out,box-shadow .3s,border-color .3s}
+.pro:hover{border-color:var(--gold2);box-shadow:0 24px 54px rgba(0,0,0,.6),0 0 44px rgba(201,162,74,.22)}
+.mono{transition:box-shadow .3s,background .3s}.pro:hover .mono{box-shadow:0 0 30px rgba(230,201,120,.6);background:rgba(201,162,74,.12)}
+.panel{background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(230,201,120,.1),transparent 60%),var(--ink);border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.opt{transition:transform .2s,box-shadow .25s,border-color .25s,background .25s}.opt:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,162,74,.2)}
+.opt[aria-pressed=true]{box-shadow:0 0 24px rgba(201,162,74,.35),inset 0 0 0 1px var(--gold)}
+input{transition:border-color .25s,box-shadow .25s}input:focus{box-shadow:0 0 0 3px rgba(201,162,74,.25)}
+.steps i{transition:background .4s,box-shadow .4s}.steps i.on{box-shadow:0 0 10px var(--gold)}
+.kpis div{background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),rgba(230,201,120,.15),transparent 60%);transition:border-color .3s,transform .3s}.kpis div:hover{border-color:var(--gold2);transform:translateY(-3px)}
+tbody tr{transition:background .2s}tbody tr:hover{background:rgba(201,162,74,.08)}
+.info>div{transition:transform .3s}.info>div:hover{transform:translateY(-4px)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.orb,.mq div,.hero h1 em{animation:none}.rv{opacity:1;transform:none;transition:none}}
+/* ---- serviços: versão tecnológica ---- */
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+.tech{background:radial-gradient(720px 380px at 8% 0%,rgba(29,63,154,.38),transparent 70%),radial-gradient(620px 320px at 100% 100%,rgba(201,162,74,.15),transparent 70%),var(--ink);border-block:1px solid var(--line)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
+.chip{background:rgba(255,255,255,.04);border:1px solid #2a3560;color:var(--mute);padding:9px 20px;border-radius:99px;font:700 13px var(--sans);cursor:pointer;transition:all .25s}
+.chip:hover{color:var(--white);border-color:var(--gold);transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,#9a7524,#e6c978);color:var(--ink);border-color:#e6c978;box-shadow:0 0 24px rgba(201,162,74,.45)}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.sc2{position:relative;display:flex;flex-direction:column;gap:12px;padding:26px 24px 22px;border-radius:12px;border:1px solid #243056;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(230,201,120,.17),transparent 60%),linear-gradient(160deg,rgba(19,36,74,.78),rgba(8,10,20,.94));backdrop-filter:blur(8px);animation:ci .6s both;animation-delay:calc(var(--i)*70ms);transition:transform .3s,box-shadow .3s}
+.sc2::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a),transparent 0 70%,var(--gold2) 86%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.22;transition:opacity .3s;animation:spin 4s linear infinite;pointer-events:none}
+.sc2:hover{transform:translateY(-6px);box-shadow:0 26px 54px rgba(0,0,0,.6),0 0 44px rgba(201,162,74,.2)}
+.sc2:hover::before,.sc2.on::before{opacity:1}.sc2.on{box-shadow:0 0 36px rgba(201,162,74,.25)}
+@keyframes spin{to{--a:360deg}}@keyframes ci{from{opacity:0;transform:translateY(22px)}}
+.sc2 .top{display:flex;justify-content:space-between;align-items:center;min-height:24px}
+.tag{font-size:12px;color:var(--gold2);border:1px solid var(--line);padding:3px 12px;border-radius:99px}
+.pop{font:700 11px var(--sans);color:var(--ink);padding:4px 11px;border-radius:99px;background:linear-gradient(135deg,#e6c978,#c9a24a);box-shadow:0 0 16px rgba(201,162,74,.5)}
+.sc2 h3{font:600 30px/1.1 var(--serif);margin:0}.sc2 p{margin:0;color:var(--mute);font-size:14px;flex:1}
+.mt{height:4px;background:#1d2744;border-radius:4px;overflow:hidden}
+.mt i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#1d3f9a,var(--gold2));box-shadow:0 0 10px var(--gold);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;color:var(--mute);font-size:14px}
+.pc,.tp{font:600 34px var(--serif);background:linear-gradient(100deg,#b8902f,#fff1bd,#c9a24a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.add{border:1px solid var(--gold);background:transparent;color:var(--gold2);padding:12px;border-radius:6px;font:700 14px var(--sans);cursor:pointer;transition:all .25s}
+.add:hover{background:rgba(201,162,74,.14);box-shadow:0 0 24px rgba(201,162,74,.3)}
+.add[aria-pressed=true]{background:linear-gradient(135deg,#9a7524,#e6c978 50%,#c9a24a);color:var(--ink);box-shadow:0 8px 26px rgba(201,162,74,.4)}
+.tray{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:4;margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 22px;border-radius:14px;border:1px solid var(--gold);background:rgba(11,23,51,.86);backdrop-filter:blur(16px);box-shadow:0 22px 54px rgba(0,0,0,.65),0 0 42px rgba(201,162,74,.22);opacity:0;transform:translateY(34px);pointer-events:none;transition:opacity .4s,transform .4s}
+.tray.on{opacity:1;transform:none;pointer-events:auto}.tray #tt{color:var(--mute);font-size:14px}.tray #tt b{color:var(--white)}.tp{display:block}
+@media(prefers-reduced-motion:reduce){.sc2,.sc2::before{animation:none}.mt i{transition:none}}
+/* ---- história, redes e currículo ---- */
+.hist{background:radial-gradient(640px 320px at 92% 0%,rgba(29,63,154,.38),transparent 70%),var(--ink);border-top:1px solid var(--line)}
+.hgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:start}
+.story p{color:var(--mute);margin:0 0 16px;max-width:56ch}.story p:first-child{font:italic 500 28px/1.3 var(--serif);color:var(--white)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:16px;background:rgba(255,255,255,.03)}
+.stat b{display:block;font:600 38px var(--serif);background:linear-gradient(100deg,#b8902f,#fff1bd,#c9a24a);-webkit-background-clip:text;background-clip:text;color:transparent}.stat span{font-size:13px;color:var(--mute)}
+.tl{list-style:none;margin:0;padding:0 0 0 30px;position:relative}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--gold),transparent);transform-origin:top;transform:scaleY(0);transition:transform 1.8s ease}.tl.in::before{transform:none}
+.tl li{position:relative;margin:0 0 30px}.tl li::before{content:"";position:absolute;left:-30px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--gold);box-shadow:0 0 14px var(--gold)}
+.tl b{font:600 30px var(--serif);color:var(--gold2)}.tl p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.soc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.soc a{display:flex;align-items:center;gap:16px;padding:22px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(230,201,120,.18),transparent 60%),rgba(255,255,255,.03);transition:opacity .8s,transform .3s,box-shadow .3s,border-color .3s}
+.soc a:hover{transform:translateY(-5px);border-color:var(--gold2);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 34px rgba(201,162,74,.25)}
+.soc svg{width:46px;height:46px;flex:none;stroke:var(--gold2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s,filter .4s}.soc a:hover svg{transform:rotate(-8deg) scale(1.14);filter:drop-shadow(0 0 8px var(--gold))}
+.soc b{display:block;font:600 24px var(--serif)}.soc span{color:var(--mute);font-size:14px}
+.cv{background:linear-gradient(180deg,var(--ink),var(--navy));border-top:1px solid var(--line)}
+.cvbox{display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:start}
+.card{border:1px solid var(--line);border-radius:14px;padding:28px;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(230,201,120,.13),transparent 60%),linear-gradient(160deg,rgba(19,36,74,.82),rgba(5,5,6,.95))}
+.card h3{font:600 26px var(--serif);color:var(--gold2);margin:0 0 12px}.card p,.card li{color:var(--mute);margin:0}
+.me{position:sticky;top:90px}.me h3{color:var(--white);font-size:30px;line-height:1.1}
+.me .mono{width:96px;height:96px;font-size:38px;animation:pulse 3s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 34px rgba(230,201,120,.55)}}
+.me ul{list-style:none;padding:0;margin:18px 0 22px}.me li{margin:10px 0;font-size:15px;word-break:break-word}.me li a{color:var(--white)}
+.cvr{display:grid;gap:18px}.ql{margin:0;padding-left:18px}.ql li{margin:8px 0}
+.lang{display:grid;grid-template-columns:100px 1fr 100px;gap:12px;align-items:center;margin:12px 0;font-size:14px;color:var(--mute)}.lang em{font-style:normal;color:var(--gold2);text-align:right}
+.lang i{display:block;height:6px;border-radius:6px;background:#1d2744;overflow:hidden}
+.lang i::after{content:"";display:block;height:100%;width:0;background:linear-gradient(90deg,#1d3f9a,var(--gold2));box-shadow:0 0 10px var(--gold);transition:width 1.3s cubic-bezier(.2,.8,.2,1)}.lang.in i::after{width:var(--w)}
+.cur{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.cur li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid #243056;border-radius:8px;transition:border-color .25s,transform .25s}.cur li:hover{border-color:var(--gold);transform:translateX(6px)}
+.badge{font:700 11px var(--sans);padding:3px 11px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);white-space:nowrap}
+@media(max-width:860px){.hgrid,.cvbox{grid-template-columns:1fr}.me{position:static}.lang{grid-template-columns:84px 1fr 90px}}
+@media(prefers-reduced-motion:reduce){.me .mono{animation:none}.tl::before{transition:none;transform:none}.lang i::after{transition:none}}
+@media(max-width:860px){.book{grid-template-columns:1fr}nav a:not(.btn){display:none}.svc li{grid-template-columns:1fr auto}.svc button{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.rule{animation:none;width:min(320px,60%)}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#topo">Maison <b>Aurum</b></a>
+<nav><a href="#servicos">Serviços</a><a href="#equipe">Equipe</a><a href="#historia">Nossa história</a><a href="#contato">Contato</a><a class="btn" href="#agendar">Agendar horário</a></nav></div></header>
+
+<main id="topo">
+<div class="hero"><div class="orb o1"></div><div class="orb o2"></div><div class="wrap">
+<h1>Cabelo é <em>ofício</em>.</h1>
+<div class="rule"></div>
+<p>Cortes, coloração e tratamentos feitos com calma, técnica e hora marcada. Escolha o serviço, o profissional e o horário em menos de um minuto.</p>
+<div class="row"><a class="btn" href="#agendar">Agendar horário</a><a class="btn ghost" href="#servicos">Ver serviços e preços</a></div>
+</div></div>
+
+<div class="mq" aria-hidden="true"><div><span>Corte</span><span>✦</span><span>Coloração</span><span>✦</span><span>Barba</span><span>✦</span><span>Escova</span><span>✦</span><span>Hidratação</span><span>✦</span><span>Mechas e luzes</span><span>✦</span><span>Corte</span><span>✦</span><span>Coloração</span><span>✦</span><span>Barba</span><span>✦</span><span>Escova</span><span>✦</span><span>Hidratação</span><span>✦</span><span>Mechas e luzes</span><span>✦</span></div></div>
+
+<section id="servicos" class="tech"><div class="wrap">
+<h2>Serviços e preços</h2>
+<p class="sub">Monte seu combo: toque em adicionar e veja tempo e total na hora. Valores para cabelo médio; cabelos longos ou volumosos podem ter acréscimo, informado antes de começar.</p>
+<div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+<div class="sg" id="sg"></div>
+<div class="tray" id="tray"><div><div id="tt"></div><div class="tp" id="tp" data-v="0"></div></div><button class="btn" id="go">Agendar agora</button></div>
+</div></section>
+
+<section id="equipe"><div class="wrap">
+<h2>Quem cuida de você</h2>
+<p class="sub">Três especialistas, cada um com uma mão própria. Escolha um ou deixe a gente sugerir.</p>
+<div class="team">
+<div class="pro"><div class="mono">H</div><h3>Helena Duarte</h3><p>Coloração, mechas e correção de cor.</p></div>
+<div class="pro"><div class="mono">R</div><h3>Rafael Moura</h3><p>Cortes femininos e masculinos, barba.</p></div>
+<div class="pro"><div class="mono">C</div><h3>Camila Neves</h3><p>Escova, penteados e hidratação profunda.</p></div>
+</div></div></section>
+
+<section id="historia" class="hist"><div class="wrap">
+<h2>Nossa história</h2>
+<p class="sub">De uma sala pequena nos Jardins a um espaço feito para cuidar de gente.</p>
+<div class="hgrid">
+<div class="story">
+<p>Tudo começou com uma cadeira, um espelho e a vontade de fazer cabelo bem feito.</p>
+<p>A Maison Aurum nasceu em 2014 como um salão de uma sala só. Cresceu pelo boca a boca: quem saía bem atendido voltava e trazia alguém. Hoje, três especialistas dividem o mesmo princípio: ouvir primeiro, cortar depois.</p>
+<p>Acreditamos em hora marcada respeitada, produto bem escolhido e resultado que dura além do dia da visita.</p>
+<div class="stats"><div class="stat"><b data-n="12" data-s="+">0</b><span>anos de salão</span></div><div class="stat"><b data-n="8000" data-s="+">0</b><span>clientes atendidos</span></div><div class="stat"><b data-n="4.9" data-f="1">0</b><span>nota média</span></div></div>
+</div>
+<ul class="tl">
+<li><b>2014</b><p>Abrimos as portas com uma cadeira e muita vontade.</p></li>
+<li><b>2018</b><p>Chega a primeira colorista e nasce nossa linha de cor.</p></li>
+<li><b>2022</b><p>Entram o corte masculino e a barba, com equipe própria.</p></li>
+<li><b>2026</b><p>Agendamento online e um novo espaço para receber melhor.</p></li>
+</ul>
+</div></div></section>
+
+<section id="agendar"><div class="wrap">
+<h2>Agende seu horário</h2>
+<p class="sub">Funciona de segunda a sábado. Você recebe a confirmação na hora, na tela.</p>
+<p class="sub" id="dbnote" hidden style="color:var(--gold2);margin:-18px 0 24px"></p>
+<div class="book">
+<div class="panel" id="flow" aria-live="polite"></div>
+<aside class="panel sum" id="sum"></aside>
+</div></div></section>
+
+<section id="painel" hidden><div class="wrap"><h2>Painel do salão</h2><p class="sub">Visível só para quem edita o site. Agendamentos em tempo real.</p><div id="adm"></div></div></section>
+
+<section id="contato"><div class="wrap info">
+<div><h3>Endereço</h3><p>Rua Oscar Freire, 1200, Jardins<br>São Paulo, SP</p></div>
+<div><h3>Horários</h3><p>Segunda a sábado, 9h às 19h<br>Domingo fechado</p></div>
+<div><h3>Contato</h3><p>(11) 3000-0000<br>contato@maisonaurum.com.br</p></div>
+</div></section>
+<section id="redes"><div class="wrap">
+<h2>Nossas redes</h2>
+<p class="sub">Bastidores, antes e depois e novidades da agenda.</p>
+<div class="soc">
+<a href="https://instagram.com/maisonaurum" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/></svg><div><b>Instagram</b><span>@maisonaurum</span></div></a>
+<a href="https://wa.me/5511900000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8.5 8.5 0 1 1 8.4 19z"/><path d="M9 9c.5 3 2.5 5 6 6l1-1.5-2-1-1 .7c-1-.5-1.7-1.2-2.2-2.2l.7-1-1-2z"/></svg><div><b>WhatsApp</b><span>(11) 90000-0000</span></div></a>
+<a href="https://youtube.com/@maisonaurum" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg><div><b>YouTube</b><span>Maison Aurum</span></div></a>
+<a href="https://facebook.com/maisonaurum" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M13.5 20v-7h2.3l.4-2.7h-2.7V8.8c0-.8.3-1.3 1.4-1.3h1.4V5.1c-.3 0-1.1-.1-2-.1-2.1 0-3.5 1.2-3.5 3.5v1.8H8.5V13h2.3v7"/></svg><div><b>Facebook</b><span>Maison Aurum</span></div></a>
+</div></div></section>
+
+<section id="curriculo" class="cv"><div class="wrap">
+<h2>Quem criou este site</h2>
+<p class="sub">Currículo de quem desenhou e programou a Maison Aurum.</p>
+<div class="cvbox">
+<div class="card me"><div class="mono">MK</div><h3>Michael Kayo Rychard Botelho Sousa</h3><p style="color:var(--mute);margin:0">Estudante de Desenvolvimento de Sistemas (ETEC)</p>
+<ul><li>São Paulo, SP</li><li><a href="tel:+5511983213094">(11) 98321-3094</a></li><li><a href="mailto:kayomichael40@gmail.com">kayomichael40@gmail.com</a></li><li><a href="https://github.com/michaelbotelho29" target="_blank" rel="noopener">github.com/michaelbotelho29</a></li></ul>
+<a class="btn" href="https://wa.me/5511983213094" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+<div class="cvr">
+<div class="card"><h3>Objetivo profissional</h3><p>Busco uma oportunidade nas áreas de Tecnologia da Informação ou atendimento em inglês, onde eu possa aplicar meus conhecimentos, desenvolver novas habilidades e crescer profissionalmente, contribuindo com dedicação e aprendizado contínuo.</p></div>
+<div class="card"><h3>Formação</h3><p><b style="color:var(--white)">Ensino Médio, 2025 (completo)</b><br>EE Professor Simão Mathias</p></div>
+<div class="card"><h3>Qualificações</h3><ul class="ql"><li>Facilidade em trabalhar em equipe e boa comunicação, colaborando de forma eficaz em ambientes de trabalho.</li><li>Habilidade em organização e pontualidade.</li><li>Vontade de aprender e desenvolver novas competências, com disposição para adquirir novos conhecimentos.</li><li>Conhecimento básico em Pacote Office.</li></ul></div>
+<div class="card"><h3>Idiomas</h3>
+<div class="lang" style="--w:100%"><span>Português</span><i></i><em>Nativo</em></div>
+<div class="lang" style="--w:60%"><span>Inglês</span><i></i><em>Intermediário</em></div>
+<div class="lang" style="--w:30%"><span>Espanhol</span><i></i><em>Básico</em></div></div>
+<div class="card"><h3>Cursos</h3><ul class="cur">
+<li><span>Curso de Idioma (Espanhol), Centro de Línguas</span><span class="badge">Cursando</span></li>
+<li><span>Curso de Idiomas (Inglês), Centro de Línguas</span><span class="badge">Cursando</span></li>
+<li><span>Desenvolvimento de Sistemas, ETEC (2º módulo)</span><span class="badge">Cursando</span></li>
+<li><span>Informática Profissionalizante</span><span class="badge">24/06/2024 – 24/06/2025</span></li></ul></div>
+</div></div></div></section>
+</main>
+<footer>© 2026 Maison Aurum. Todos os direitos reservados. <a href="#curriculo" style="color:var(--gold2)">Site criado por Michael Botelho</a></footer>
+
+<script>
+const SERV=[
+{id:1,n:"Corte feminino",d:60,p:180},{id:2,n:"Corte masculino",d:45,p:90},{id:3,n:"Barba",d:30,p:60},
+{id:4,n:"Escova",d:45,p:100},{id:5,n:"Hidratação profunda",d:50,p:130},{id:6,n:"Coloração",d:120,p:280},{id:7,n:"Mechas e luzes",d:180,p:450}];
+const PROS=[{id:0,n:"Sem preferência"},{id:1,n:"Helena Duarte"},{id:2,n:"Rafael Moura"},{id:3,n:"Camila Neves"}];
+const HOURS=[9,10,11,12,13,14,15,16,17,18];
+const WA="5511900000000";
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const D=s=>new Date(s+"T12:00");
+let db=null,uid=null,canWrite=true,isAdmin=false,loaded=false,busy=false;
+let taken=new Set(),mine={},all=[];
+let st={step:1,s:[],p:0,d:null,t:null,done:null,err:"",name:"",tel:""};
+const fresh=()=>({step:1,s:[],p:0,d:null,t:null,done:null,err:"",name:st.name,tel:st.tel});
+const tot=()=>st.s.reduce((a,x)=>({p:a.p+x.p,d:a.d+x.d}),{p:0,d:0});
+const nh=m=>Math.max(1,Math.ceil(m/60));
+const sid=(d,h,p)=>key(d)+"_"+h+"_"+p;
+const fdate=d=>d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+const fshort=d=>d.toLocaleDateString("pt-BR",{weekday:"short",day:"numeric",month:"short"}).replace(".","");
+function dayList(){const a=[],d=new Date();d.setHours(0,0,0,0);while(a.length<12){if(d.getDay()!==0)a.push(new Date(d));d.setDate(d.getDate()+1)}return a}
+function past(d,h){const n=new Date();return key(d)===key(n)&&h<=n.getHours()}
+function proFree(d,h,p,n){if(h+n>19)return false;for(let i=0;i<n;i++)if(taken.has(sid(d,h+i,p)))return false;return true}
+function freeFor(d,h,p,n){return p?proFree(d,h,p,n):[1,2,3].some(x=>proFree(d,h,x,n))}
+const pickPro=(d,h,p,n)=>p||[1,2,3].find(x=>proFree(d,h,x,n));
+
+/* ---- dados: banco compartilhado (db) ou modo demonstração (localStorage) ---- */
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem("aurum-local")||"{}");taken=new Set(j.t||[]);mine=j.m||{}}catch(e){}}
+function saveLocal(){try{localStorage.setItem("aurum-local",JSON.stringify({t:[...taken],m:mine}))}catch(e){}}
+async function claim(ids,bid){
+ if(!db){if(ids.some(i=>taken.has(i)))return false;ids.forEach(i=>taken.add(i));return true}
+ const got=[];
+ for(const i of ids){const r=db.doc("slots/"+i);
+  const l=await r.acquire({holder:uid,ttlMs:8000});const s=await r.get();
+  if(!l.acquired||(s.exists&&s.data().taken)){await release(got);return false}
+  await r.set({taken:true,bid,date:i.split("_")[0]});got.push(i)}
+ return true}
+async function release(ids){if(!db){ids.forEach(i=>taken.delete(i));return}
+ for(const i of ids){try{await db.doc("slots/"+i).delete()}catch(e){}}}
+const idsOf=b=>Array.from({length:b.n},(_,i)=>b.date+"_"+(b.h+i)+"_"+b.p);
+async function persistMine(){if(!db){saveLocal();return}
+ const first=Object.values(mine)[0]||{};await db.doc("bookings/"+uid).set({name:first.name||"",phone:first.phone||"",items:mine})}
+
+/* ---- tela de serviços ---- */
+const SX={1:{c:"Cabelo",t:"Corte sob medida, pensado para o formato do seu rosto, com finalização.",pop:1},2:{c:"Cabelo",t:"Corte na tesoura ou na máquina, com acabamento na navalha."},3:{c:"Barba",t:"Modelagem e acabamento com óleo hidratante."},4:{c:"Cabelo",t:"Escova modelada, com proteção térmica."},5:{c:"Tratamento",t:"Reconstrução profunda para devolver brilho e maciez."},6:{c:"Cor",t:"Cor uniforme, com teste de mecha antes de aplicar.",pop:1},7:{c:"Cor",t:"Iluminação do cabelo com tonalização incluída."}};
+let cat="Todos",sel=[];
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function countTo(el,v){const a=+el.dataset.v||0;el.dataset.v=v;if(reduce){el.textContent=brl(v);return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/450);el.textContent=brl(Math.round(a+(v-a)*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)})(t0)}
+function drawSvc(){const g=$("sg");
+ g.innerHTML=SERV.filter(s=>cat==="Todos"||SX[s.id].c===cat).map((s,i)=>{const x=SX[s.id],on=sel.includes(s.id);return`<article class="sc2${on?" on":""}" style="--i:${i}"><div class="top"><span class="tag">${x.c}</span>${x.pop?'<span class="pop">Mais pedido</span>':""}</div><h3>${s.n}</h3><p>${x.t}</p><div class="mt" title="${s.d} minutos"><i data-w="${Math.round(s.d/180*100)}"></i></div><div class="meta"><span>${s.d} min</span><span class="pc" data-v="${s.p}">${brl(s.p)}</span></div><button class="add" data-s="${s.id}" aria-pressed="${on}">${on?"✓ No combo":"Adicionar ao combo"}</button></article>`}).join("");
+ requestAnimationFrame(()=>g.querySelectorAll(".mt i").forEach(e=>{e.style.width=e.dataset.w+"%"}));
+ g.querySelectorAll(".pc").forEach(e=>{const v=+e.dataset.v;e.dataset.v=0;countTo(e,v)})}
+function drawTray(){const c=SERV.filter(s=>sel.includes(s.id)),t=$("tray");t.classList.toggle("on",c.length>0);if(!c.length)return;
+ $("tt").innerHTML=`<b>${c.length} ${c.length>1?"serviços":"serviço"}</b> · ${c.reduce((a,s)=>a+s.d,0)} min`;countTo($("tp"),c.reduce((a,s)=>a+s.p,0))}
+$("chips").innerHTML=["Todos","Cabelo","Barba","Cor","Tratamento"].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join("");
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;$("chips").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));drawSvc()};
+$("sg").onclick=e=>{const b=e.target.closest(".add");if(!b)return;const id=+b.dataset.s,on=!sel.includes(id);sel=on?[...sel,id]:sel.filter(x=>x!==id);b.setAttribute("aria-pressed",on);b.textContent=on?"✓ No combo":"Adicionar ao combo";b.closest(".sc2").classList.toggle("on",on);drawTray()};
+$("sg").addEventListener("pointermove",e=>{const c=e.target.closest(".sc2");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")});
+$("go").onclick=()=>{st={...fresh(),s:SERV.filter(s=>sel.includes(s.id))};render();$("agendar").scrollIntoView()};
+drawSvc();
+
+
+/* ---- fluxo de agendamento ---- */
+function note(){const n=$("dbnote");
+ n.textContent=!db?"Modo demonstração: os agendamentos ficam salvos só neste aparelho.":!canWrite?"Seu acesso é somente leitura. Peça acesso de colaborador ao dono do site para agendar.":!loaded?"Carregando horários disponíveis…":"";
+ n.hidden=!n.textContent}
+function bar(){return`<div class="steps" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=st.step?"on":""}"></i>`).join("")}</div>`}
+function render(){
+ note();const f=$("flow");
+ if(st.done){const b=st.done,p=PROS[b.p].n;
+  const msg=encodeURIComponent(`Olá! Agendei ${b.svc} para ${fdate(D(b.date))} às ${b.h}h, em nome de ${b.name}.`);
+  f.innerHTML=`<div class="ok"><div class="mono">✓</div><h3>Horário confirmado</h3><p style="color:var(--mute)">${esc(b.name)}, esperamos você em <b style="color:var(--white)">${fdate(D(b.date))}, às ${b.h}h</b>, com ${esc(p)}.</p><p style="margin:22px 0 14px"><a class="btn ghost" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Avisar o salão no WhatsApp</a></p><button class="btn" id="again">Fazer outro agendamento</button></div>${minehtml()}`;
+  $("again").onclick=()=>{st=fresh();render()};bindMine();summary();return}
+ let h=bar();
+ if(st.step===1)h+=`<h3>O que vamos fazer?</h3><div class="opts">${SERV.map(s=>`<button class="opt" data-s="${s.id}" aria-pressed="${st.s.some(x=>x.id===s.id)}">${s.n}<span>${s.d} min · ${brl(s.p)}</span></button>`).join("")}</div><div class="nav"><span></span><button class="btn" id="nx" ${st.s.length?"":"disabled"}>Continuar</button></div>`;
+ if(st.step===2)h+=`<h3>Com quem?</h3><div class="opts">${PROS.map(p=>`<button class="opt" data-p="${p.id}" aria-pressed="${st.p===p.id}">${p.n}</button>`).join("")}</div><div class="nav"><button class="btn ghost" id="bk">Voltar</button><button class="btn" id="nx">Continuar</button></div>`;
+ if(st.step===3){const n=nh(tot().d);h+=`<h3>Escolha o dia</h3><div class="days">${dayList().map(d=>`<button class="opt c" data-d="${key(d)}" aria-pressed="${st.d&&key(st.d)===key(d)}">${fshort(d)}</button>`).join("")}</div>`;
+  if(st.d)h+=`<h3 style="margin-top:26px">Escolha o horário</h3><div class="slots">${HOURS.map(x=>`<button class="opt c" data-h="${x}" ${!loaded||past(st.d,x)||!freeFor(st.d,x,st.p,n)?"disabled":""} aria-pressed="${st.t===x}">${x}:00</button>`).join("")}</div>`;
+  h+=`<div class="nav"><button class="btn ghost" id="bk">Voltar</button><button class="btn" id="nx" ${st.d&&st.t!==null?"":"disabled"}>Continuar</button></div>`}
+ if(st.step===4)h+=`<h3>Seus dados</h3><label>Nome<input id="nm" autocomplete="name" value="${esc(st.name)}"></label><label>Telefone com DDD<input id="tel" inputmode="tel" autocomplete="tel" value="${esc(st.tel)}"></label><p class="err" id="er">${esc(st.err)}</p><div class="nav"><button class="btn ghost" id="bk">Voltar</button><button class="btn" id="cf" ${canWrite&&!busy?"":"disabled"}>${busy?"Confirmando…":"Confirmar agendamento"}</button></div>`;
+ f.innerHTML=h+minehtml();bindMine();
+ f.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const s=SERV.find(x=>x.id==b.dataset.s);st.s=st.s.some(x=>x.id===s.id)?st.s.filter(x=>x.id!==s.id):[...st.s,s];st.t=null;render()});
+ f.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{st.p=+b.dataset.p;st.t=null;render()});
+ f.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{st.d=D(b.dataset.d);st.t=null;render()});
+ f.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{st.t=+b.dataset.h;render()});
+ if($("nx"))$("nx").onclick=()=>{st.step++;render()};
+ if($("bk"))$("bk").onclick=()=>{st.step--;st.err="";render()};
+ if($("cf"))$("cf").onclick=confirmBooking;
+ summary()}
+async function confirmBooking(){
+ st.name=$("nm").value.trim();st.tel=$("tel").value.trim();
+ if(st.name.length<2){st.err="Informe seu nome.";render();$("nm").focus();return}
+ if(st.tel.replace(/\D/g,"").length<10){st.err="Informe um telefone com DDD, por exemplo (11) 90000-0000.";render();$("tel").focus();return}
+ busy=true;render();
+ const t=tot(),n=nh(t.d),p=pickPro(st.d,st.t,st.p,n),bid="b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ const b={id:bid,name:st.name,phone:st.tel,date:key(st.d),h:st.t,n,p:p||0,svc:st.s.map(x=>x.n).join(", "),total:t.p,mins:t.d,status:"confirmado",created:Date.now()};
+ try{
+  if(!p||!(await claim(idsOf(b),bid))){busy=false;st.step=3;st.t=null;st.err="";render();$("flow").insertAdjacentHTML("afterbegin",'<p class="err">Esse horário acabou de ser ocupado. Escolha outro.</p>');return}
+  mine={...mine,[bid]:b};await persistMine();busy=false;st.done=b;render()
+ }catch(e){busy=false;await release(idsOf(b));delete mine[bid];st.err="Não foi possível confirmar agora. Tente novamente.";render()}}
+function summary(){const t=tot();
+ $("sum").innerHTML=`<h3>Resumo</h3><dl><dt>Serviços</dt><dd>${st.s.length?esc(st.s.map(x=>x.n).join(", ")):"—"}</dd><dt>Profissional</dt><dd>${st.step>1||st.done?PROS[st.p].n:"—"}</dd><dt>Quando</dt><dd>${st.d&&st.t!==null?fshort(st.d)+", "+st.t+"h":"—"}</dd><dt>Duração</dt><dd>${t.d?t.d+" min":"—"}</dd></dl><div class="tot"><span>Total</span><span>${brl(t.p)}</span></div>`}
+function minehtml(){const a=Object.values(mine).filter(b=>b.status==="confirmado"&&b.date>=key(new Date())).sort((x,y)=>(x.date+x.h).localeCompare(y.date+y.h));
+ if(!a.length)return"";return`<div class="mine"><b>Meus agendamentos</b>${a.map(b=>`<div><span>${fshort(D(b.date))}, ${b.h}h · ${esc(b.svc)}</span><button data-x="${b.id}">Cancelar</button></div>`).join("")}</div>`}
+function bindMine(){document.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{const it=mine[b.dataset.x];if(!it)return;b.disabled=true;
+ try{await release(idsOf(it));mine={...mine,[it.id]:{...it,status:"cancelado"}};await persistMine();if(st.done&&st.done.id===it.id)st.done=null;render()}catch(e){b.disabled=false}})}
+
+/* ---- painel do salão (só editores/donos) ---- */
+function renderAdmin(){const sec=$("painel");sec.hidden=false;
+ const rows=all.slice().sort((a,b)=>(a.date+String(a.h).padStart(2,"0")).localeCompare(b.date+String(b.h).padStart(2,"0")));
+ const ok=rows.filter(r=>r.status!=="cancelado"),hoje=ok.filter(r=>r.date===key(new Date()));
+ const rec=ok.reduce((s,r)=>s+(r.total||0),0);
+ $("adm").innerHTML=`<div class="kpis"><div><b>${hoje.length}</b>hoje</div><div><b>${ok.filter(r=>r.status==="confirmado"&&r.date>=key(new Date())).length}</b>próximos</div><div><b>${brl(rec)}</b>receita prevista</div></div>
+ <div class="tw"><table><thead><tr><th>Data</th><th>Cliente</th><th>Serviços</th><th>Profissional</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr><td>${fshort(D(r.date))}, ${r.h}h</td><td>${esc(r.name)}<small>${esc(r.phone)}</small></td><td>${esc(r.svc)}</td><td>${esc((PROS[r.p]||PROS[0]).n)}</td><td>${brl(r.total||0)}</td><td>${esc(r.status)}</td><td>${r.status==="confirmado"?`<button data-a="done" data-u="${esc(r.uid)}" data-i="${esc(r.id)}">Concluir</button> <button data-a="cancel" data-u="${esc(r.uid)}" data-i="${esc(r.id)}">Cancelar</button>`:""}</td></tr>`).join(""):'<tr><td colspan="7">Nenhum agendamento ainda.</td></tr>'}</tbody></table></div><p style="margin-top:16px"><button class="btn ghost" id="csv">Baixar planilha (CSV)</button></p>`;
+ $("adm").querySelectorAll("[data-a]").forEach(b=>b.onclick=async()=>{const r=all.find(x=>x.id===b.dataset.i);if(!r)return;b.disabled=true;
+  try{if(b.dataset.a==="cancel")await release(idsOf(r));await db.doc("bookings/"+b.dataset.u).update({items:{[r.id]:{status:b.dataset.a==="cancel"?"cancelado":"concluído"}}})}catch(e){b.disabled=false}});
+ $("csv").onclick=async()=>{try{const dl=await claude.use("downloads");if(!dl)return;
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const csv="data,hora,cliente,telefone,servicos,profissional,total,status\n"+rows.map(r=>[r.date,r.h,r.name,r.phone,r.svc,(PROS[r.p]||PROS[0]).n,r.total,r.status].map(q).join(",")).join("\n");
+  await dl.save({filename:"agendamentos.csv",data:new Blob([csv],{type:"text/csv"})})}catch(e){}}}
+
+/* ---- efeitos visuais ---- */
+(()=>{
+ const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const bar=document.createElement("div");bar.className="pg";document.body.prepend(bar);
+ const hd=document.querySelector("header");
+ const onS=()=>{const h=document.documentElement;bar.style.width=(scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+"%";hd.classList.toggle("sc",scrollY>20)};
+ addEventListener("scroll",onS,{passive:true});onS();
+ document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest(".pro,.panel,.kpis div,.hero");if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty("--mx",(e.clientX-r.left)+"px");t.style.setProperty("--my",(e.clientY-r.top)+"px")});
+ if(rm)return;
+ document.querySelectorAll(".pro").forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-6px)`});c.addEventListener("pointerleave",()=>{c.style.transform=""})});
+ document.querySelectorAll(".hero .btn,header .btn").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener("pointerleave",()=>{b.style.transform=""})});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+ document.querySelectorAll("section h2,section .sub,.svc li,.team,.info>div,.book").forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(i%5)*60+"ms";io.observe(el)});
+})();
+
+/* ---- história, redes e currículo: efeitos ---- */
+(()=>{
+ document.querySelectorAll(".soc a,.cv .card").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}));
+ const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const num=el=>{const v=+el.dataset.n,f=+el.dataset.f||0,s=el.dataset.s||"",fm=x=>x.toLocaleString("pt-BR",{minimumFractionDigits:f,maximumFractionDigits:f})+s;if(rm){el.textContent=fm(v);return}const t0=performance.now();(function g(t){const k=Math.min(1,(t-t0)/1400);el.textContent=fm(v*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(g)})(t0)};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add("in");const n=t.querySelector("[data-n]");if(n)num(n);io.unobserve(t)}),{threshold:.25});
+ document.querySelectorAll(".stat,.soc a,.cv .card").forEach(el=>el.classList.add("rv"));
+ document.querySelectorAll(".tl,.lang,.stat,.soc a,.cv .card").forEach(el=>io.observe(el));
+})();
+
+/* ---- inicialização ---- */
+(async()=>{
+ try{
+  if(typeof claude!=="undefined"){db=await claude.use("db");const u=await claude.use("user");
+   if(u){uid=await u.id();isAdmin=await u.canEdit();canWrite=(await u.can("data.write"))!==false}}
+ }catch(e){db=null}
+ if(db&&!uid)db=null;
+ if(!db){loadLocal();loaded=true;render();return}
+ render();
+ const timer=setTimeout(()=>{if(!loaded){$("dbnote").textContent="Não foi possível carregar os horários ainda. Verifique sua conexão.";$("dbnote").hidden=false}},10000);
+ db.collection("slots").where("date",">=",key(new Date())).onSnapshot(s=>{
+  taken=new Set(s.docs.map(d=>d.id));if(!s.metadata.fromCache){loaded=true;clearTimeout(timer)}
+  if(st.step===3&&!st.done&&!busy){if(st.t!==null&&st.d&&!freeFor(st.d,st.t,st.p,nh(tot().d)))st.t=null;render()}else note()},
+  e=>{loaded=true;note()});
+ db.doc("bookings/"+uid).onSnapshot(s=>{mine=s.exists?(s.data().items||{}):{};if(st.step!==4||st.done)render()},()=>{});
+ if(isAdmin)db.collection("bookings").onSnapshot(s=>{all=[];s.docs.forEach(d=>Object.values(d.data().items||{}).forEach(it=>all.push({...it,uid:d.id})));renderAdmin()},()=>{});
+})();
+</script>
+</body>
+</html>
